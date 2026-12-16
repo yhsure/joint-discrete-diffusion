@@ -70,10 +70,6 @@ python examples/illada.py "The largest planet in our solar system is"
 
 See [examples/](examples/) for Dream, SDLLM-MDLM, SDLLM-Duo, shared math/code/text checkpoints, and [training a head](examples/train.py) with the reveal-all objective.
 
-## Formal proofs (Lean 4)
-
-The [`lean/`](lean/) directory contains Lean 4 proofs (pinned to `v4.34.1` and checked against standard axioms only via [`Audit.lean`](lean/Audit.lean)) of the reveal-order ELBO, exact low-rank CRF normalization, marginalization, and sampling, the $r^2$ attenuation bound under partial reveals (including the non-Markov projection bound), and sharpness inside our rank-16 directional ReLU head.
-
 ## Citation
 
 Preprint link coming soon. If you use this code or paper, please cite:
