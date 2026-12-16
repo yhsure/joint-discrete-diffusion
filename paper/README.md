@@ -2,23 +2,23 @@
 
 [Browse all 14 figures](figures.pdf) · [Generation frontiers](frontiers.png) · [Human preference](human_preference.png)
 
-The four-backbone comparison uses rank-16 directional ReLU heads. At the call counts
-in [the throughput table](data/throughput.csv), joint sampling takes half as many
-backbone calls as Native and achieves 1.84–1.91× its throughput. Both evaluators
-give joint sampling lower mean negative log-likelihood (NLL) on all four backbones.
+We trained a rank-16 directional ReLU head for each frozen backbone.
+The [throughput comparison](data/throughput.csv) uses 16 calls for joint
+sampling and 32 for Native on iLLaDA, Dream and MDLM. On Duo we used 64 and
+128 calls, respectively. All timings use batches of eight continuations.
 
-## Replot the generation frontiers
+## Reproduce the first two figures
 
-Run these commands from the repository root.
+From the repository root, run
 
 ```bash
 python -m pip install "matplotlib>=3.6"
 python paper/plot.py
 ```
 
-This writes `frontiers-qwen.png` and `frontiers-gpt2.png` in the current directory
-using Matplotlib’s default font. The script reads the aggregate scores and runs
-on CPU without model weights.
+The script reads [frontiers.csv](data/frontiers.csv) and writes
+`frontiers-qwen.png` and `frontiers-gpt2.png` using Matplotlib's default font.
+No model weights or GPU are needed.
 
 ## Figure data
 

@@ -1,57 +1,68 @@
-# Joint Discrete Diffusion
+![Joint Discrete Diffusion](paper/banner.png)
 
-[Examples](examples/) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.0) · [Figures and data](paper/) · [Lean proofs](lean/)
+<!-- Banner rendered with the BEND2 adaptation of React Bits' Grainient and Newsreader.
+https://github.com/MachineLearningLifeScience/BEND2/blob/main/website/src/hero-flux.js
+https://reactbits.dev/backgrounds/grainient -->
 
-A diffusion language model predicts a distribution for each token. **Joint Discrete
-Diffusion** connects neighboring predictions with a small conditional random field
-(CRF). One backbone call gives a joint draw, exact token marginals and the log
-probability of any subset of tokens.
+Suppose our training set contains *the cat meows* and *the dog barks* in
+equal numbers. If we mask the last two words and sample them independently,
+we get *the cat barks* as often as *the cat meows*.
 
-![Generation time versus Qwen NLL for iLLaDA, Dream, MDLM and Duo, with Native and independent marginal baselines](paper/frontiers.png)
+We train a small [conditional random field](src/joint_diffusion/head.py) on top
+of a frozen diffusion language model so we can [sample the missing tokens
+jointly](src/joint_diffusion/chain.py) at each step.
 
-At half the backbone calls, joint sampling achieved [1.84–1.91× the throughput of
-Native](paper/data/throughput.csv) and lower mean NLL on all four backbones.
-The orange and blue curves use the same head. Only the orange curve samples
-tokens jointly.
+![Generation time and Qwen negative log-likelihood on iLLaDA, Dream, MDLM and Duo](paper/frontiers.png)
 
-## Install
+We used the same CRF for joint sampling (orange) and independent sampling
+from its marginals (blue). With half as many model calls as Native, joint
+sampling gave [1.84–1.91× the throughput](paper/data/throughput.csv) and
+lower mean NLL on all four models.
 
-Use Python 3.10+ and a PyTorch build for your hardware. From a checkout,
-run `python -m pip install .`. To install directly from GitHub, run
+## Human preference
+
+In a blind study, 16 people compared 320 pairs of iLLaDA continuations.
+At matched generation time, joint sampling scored 79% against finetuned
+Native, 88% against CoDD and 86% against Tensor train, counting ties as half
+a win. Reviewers preferred Native when it took 3.2× as long.
+
+![Overall and pairwise preferences, with each reviewer omitted in turn](paper/human_preference.png)
+
+## Usage
+
+Requires Python 3.10+ and PyTorch.
 
 ```bash
 python -m pip install git+https://github.com/yhsure/joint-discrete-diffusion.git@v1.0.0
 ```
 
-## Try it on CPU
+<details>
+<summary>Sample two missing tokens on CPU</summary>
 
-This example uses a tiny random head and requires no model download. Positions marked `-1` are unknown.
+This example uses random weights. `-1` marks a missing token.
 
 ```python
 import torch
 from joint_diffusion import JointHead
 
 torch.manual_seed(0)
-head = JointHead(torch.randn(64, 16))  # output projection, [vocab, hidden size]
+head = JointHead(torch.randn(64, 16))  # 64 tokens, 16 dimensions
 logits = torch.randn(1, 4, 64)
 hidden = torch.randn(1, 4, 16)
 fixed = torch.tensor([[7, -1, -1, 9]])
 
 joint = head(logits, hidden, fixed=fixed)
 tokens = joint.sample()
-print(tokens)  # first and last tokens stay fixed
-print(joint.log_prob(tokens))  # one log probability per sequence
-print(joint.marginals().shape)  # [1, 4, 64]
+print(tokens)
+print(joint.log_prob(tokens))
+print(joint.marginals().shape)
 ```
 
-For a worked example, [two fair binary tokens](examples/binary.py) agree 90% of
-the time. Sampling their marginals independently would give 50%.
+</details>
 
-## Generate with iLLaDA
-
-From a checkout, use a BF16 GPU and the [GitHub CLI](https://cli.github.com/).
-The example downloads the pinned iLLaDA-8B-Base backbone and runs its custom
-model code. The trained head is 542 KB.
+The [iLLaDA example](examples/illada.py) requires a BF16 GPU and the
+[GitHub CLI](https://cli.github.com/). Run it from the repository root.
+It downloads the backbone from Hugging Face and runs its custom code.
 
 ```bash
 python -m pip install '.[examples]'
@@ -59,23 +70,4 @@ gh release download v1.0.0 -p illada.safetensors
 python examples/illada.py "The largest planet in our solar system is"
 ```
 
-See [examples](examples/) to train a head, load the shared text, math and code
-model, or connect Dream, MDLM and Duo.
-
-## Human preference
-
-![Blinded comparisons of iLLaDA continuations at matched and longer generation times](paper/human_preference.png)
-
-In 320 blinded comparisons, 16 reviewers judged pairs of iLLaDA continuations.
-At matched generation time, joint sampling scored 79% against finetuned Native,
-88% against CoDD and 86% against Tensor train. At 3.2× the generation time,
-finetuned Native won the comparison. [Ties count as half a win.](paper/data/human_preference.csv)
-
-## Code map
-
-- [Head](src/joint_diffusion/head.py) builds directional ReLU features and a contextual gate.
-- [Chain](src/joint_diffusion/chain.py) implements sum-product inference and joint sampling.
-- [Tests](tests/test_joint.py) check probabilities and gradients against enumeration.
-  Run `python -m pip install '.[test]'` and `python -m pytest`.
-
-[Usage terms](LICENSE.md)
+[Training and examples](examples/) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.0) · [Figures and data](paper/) · [Lean proofs](lean/) · [Usage terms](LICENSE.md)

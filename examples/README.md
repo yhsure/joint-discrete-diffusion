@@ -1,14 +1,22 @@
-# Using the joint head
+# Examples
 
-Run the commands below from the repository root. Start with `python -m pip install .`
-and `python examples/binary.py` for a CPU example with no downloads.
+From the repository root, run `python -m pip install .`. The [binary
+example](binary.py) runs on CPU without a checkpoint.
 
-## iLLaDA on one GPU
+```bash
+python examples/binary.py
+```
 
-Install PyTorch for your GPU, then run the following. The model comes from
-[the pinned iLLaDA release](https://huggingface.co/GSAI-ML/iLLaDA-8B-Base/tree/a1b5b5f8a31a3854a46205ee584178c04b45ec9a).
-Pass `--model /path/to/snapshot` to reuse a local copy. Only use trusted
-snapshots since the model loads custom Python code.
+Each token has a 50% chance of being 1, but the two agree 90% of the time.
+The [Lean proof](../lean/JointDiscreteDiffusion/Examples.lean) gives the
+corresponding joint distribution.
+
+## Generate with iLLaDA
+
+Use a BF16 GPU and the [GitHub CLI](https://cli.github.com/). The script
+downloads [iLLaDA-8B-Base](https://huggingface.co/GSAI-ML/iLLaDA-8B-Base/tree/a1b5b5f8a31a3854a46205ee584178c04b45ec9a)
+unless you pass `--model /path/to/snapshot`. Use a trusted snapshot since
+the model runs its own Python code.
 
 ```bash
 python -m pip install '.[examples]'
@@ -17,37 +25,40 @@ sha256sum --check --ignore-missing SHA256SUMS
 python examples/illada.py "It was a bright cold day in April," --length 128 --steps 16
 ```
 
-[Generation](illada.py) starts from masks. With *k* steps remaining it samples
-the whole continuation jointly, then reveals each remaining mask with
-probability 1/*k*. Visible tokens remain fixed.
+[Generation](illada.py) starts with a masked continuation. With *k* steps
+left, we draw the missing tokens jointly and reveal each with probability
+1/*k*. Revealed tokens stay fixed.
 
-For the shared model, download one run's head and both LoRA stages. The example
-merges the stages in order on a fresh BF16 backbone. Choose run 1, 2 or 3.
-The paper averages scores across runs. This command uses the same text reveal
-schedule as above. Task-specific benchmark evaluation is separate.
+### Shared model for text, math and code
+
+We trained a single head and two stages of LoRA adapters per run. Download
+all three files from the same run (1, 2 or 3). The script merges the adapters
+in order and uses the text sampler above. The paper averages scores across runs.
 
 ```bash
 gh release download v1.0.0 -p 'shared-2*.safetensors'
 python examples/illada.py "The first step is" --head shared-2.safetensors
 ```
 
-### Train on your own text
+## Train an iLLaDA head
 
-[Training](train.py) keeps the backbone frozen. Each example uses a 32-token
-prefix and a 128-token continuation. We randomly mask part of the continuation
-and minimize its joint negative log probability per missing token. This short
-single-GPU example uses constant learning rate and a batch of four.
+[train.py](train.py) freezes iLLaDA and trains the head on 160-token
+passages. We keep the first 32 tokens as a prefix and mask a random subset
+of the remaining 128. The loss is the joint negative log probability of the
+missing tokens divided by their count. This example uses a batch size of
+four and a constant learning rate.
 
 ```bash
 python examples/train.py corpus.txt --steps 100 --output trained.safetensors
 python examples/illada.py "The first step is" --head trained.safetensors
 ```
 
-## Bring a backbone
+## Load a trained head
 
 Download the matching file from [the release](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.0).
-Use the exact model revision linked below. The projection is the full weight
-matrix, including any extra vocabulary rows. Use its input as the hidden state.
+The links below point to the revisions we used. Pass the full output projection
+weight matrix, including any extra vocabulary rows, and use the input to that
+projection as the hidden state.
 
 | Backbone | File | Projection | Mask ID | Chain length |
 | --- | --- | --- | ---: | ---: |
