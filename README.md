@@ -4,20 +4,25 @@
 https://github.com/MachineLearningLifeScience/BEND2/blob/main/website/src/hero-flux.js
 https://reactbits.dev/backgrounds/grainient -->
 
-[Paper (arXiv, coming soon)](#citation) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) · [Examples](examples/) · [Lean 4 proofs](lean/) · [Figures & data](paper/)
-
 **Joint discrete diffusion (JoDD)** adds a lightweight (~100k-parameter) linear-chain [conditional random field (CRF)](src/joint_diffusion/head.py) to a frozen discrete diffusion language model to sample missing tokens jointly with exact full-vocabulary normalization, marginalization, and [sampling](src/joint_diffusion/chain.py).
 
 Standard discrete diffusion decoders sample each token independently within a step: if *the cat meows* and *the dog barks* are both plausible continuations, independent draws produce *the cat barks* just as often. JoDD couples neighboring tokens through low-rank contextual pair factors and trains with a **reveal-all** objective that scores all missing tokens at once, so a single head works across decoding budgets.
-
-## Text generation
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="paper/frontiers-dark.png">
   <img src="paper/frontiers.png" alt="Generation time and Qwen negative log-likelihood on iLLaDA, Dream, MDLM and Duo">
 </picture>
 
-Across four frozen backbones (iLLaDA 8B, Dream 7B, SDLLM-MDLM 1.7B, and SDLLM-Duo 1.7B), a single 72k–135k-parameter CRF head outperforms native decoding in half the steps ([1.84–1.91× throughput](paper/data/throughput.csv)), even at matched token entropy. A single shared rank-64 head with LoRA adapters extends these gains to math (GSM8K) and code (MBPP), matching finetuned accuracy roughly 1.2× faster.
+Across four frozen backbones (iLLaDA 8B, Dream 7B, SDLLM-MDLM 1.7B, and SDLLM-Duo 1.7B), a single 72k–135k-parameter CRF head outperforms native decoding in half the steps ([1.84–1.91× throughput](paper/data/throughput.csv)), even at matched token entropy. A single shared rank-64 head with LoRA adapters extends these gains to math (GSM8K) and code (MBPP), matching finetuned accuracy roughly 1.2× faster. Full results and ablations are in the [paper (arXiv, coming soon)](#citation).
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="paper/pair_factor-dark.png">
+  <img src="paper/pair_factor.png" alt="The cat row and meow column interact through a diagonal matrix with one constant and 16 learned features.">
+</picture>
+
+To score *cat* followed by *meow*, we multiply the highlighted row, the diagonal interaction matrix, and the highlighted column. Each pairwise factor combines a constant channel (blue) with 16 learned directional ReLU features built from the backbone's frozen output embeddings (orange), scaled by a single contextual gate predicted from the backbone hidden state. This avoids materializing a vocabulary-by-vocabulary transition table, so exact sum–product normalization, marginalization, and joint sampling stay linear in sequence length and vocabulary size ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), with a fused [Triton sampler](src/joint_diffusion/_triton.py) on GPU).
 
 ## Human preference
 
@@ -27,15 +32,6 @@ In a blind text-arena study on iLLaDA 8B, 16 reviewers compared 320 pairs of con
   <source media="(prefers-color-scheme: dark)" srcset="paper/human_preference-dark.png">
   <img src="paper/human_preference.png" alt="Overall and pairwise human preferences and generation times">
 </picture>
-
-## How it works
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="paper/pair_factor-dark.png">
-  <img src="paper/pair_factor.png" alt="The cat row and meow column interact through a diagonal matrix with one constant and 16 learned features.">
-</picture>
-
-Instead of materializing a $|V|\times|V|$ transition table, each pairwise compatibility factor combines a constant channel (blue) with $\rho$ learned directional ReLU features built from the backbone's frozen output embeddings (orange) and scaled by a single contextual gate $\eta_i(z)$. Exact sum–product normalization, marginalization, and joint sampling therefore run in $O(L|V|)$ time ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py)), with a fused [Triton sampler](src/joint_diffusion/_triton.py) on GPU.
 
 ## Usage
 
