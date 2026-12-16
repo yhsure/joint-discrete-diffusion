@@ -13,7 +13,7 @@ Standard discrete diffusion decoders sample each token independently within a st
   <img src="paper/frontiers.png" alt="Generation time and Qwen negative log-likelihood on iLLaDA, Dream, MDLM and Duo">
 </picture>
 
-Across four frozen backbones (iLLaDA 8B, Dream 7B, SDLLM-MDLM 1.7B, and SDLLM-Duo 1.7B), a single 72k–135k-parameter CRF head outperforms native decoding in half the steps ([1.84–1.91× throughput](paper/data/throughput.csv)), even at matched token entropy. A single shared rank-64 head with LoRA adapters extends these gains to math (GSM8K) and code (MBPP), matching finetuned accuracy roughly 1.2× faster. Full results and ablations are in the [paper (arXiv, coming soon)](#citation).
+A single ~100k-parameter head outperforms native decoding in half the steps ([1.9× throughput](paper/data/throughput.csv)) across all four frozen backbones, and a shared head extends these gains to math and code (~1.2× faster at matched accuracy). See the [paper (arXiv, coming soon)](#citation) for full details.
 
 ## How it works
 
@@ -22,11 +22,15 @@ Across four frozen backbones (iLLaDA 8B, Dream 7B, SDLLM-MDLM 1.7B, and SDLLM-Du
   <img src="paper/pair_factor.png" alt="The cat row and meow column interact through a diagonal matrix with one constant and 16 learned features.">
 </picture>
 
-To score *cat* followed by *meow*, we multiply the highlighted row, the diagonal interaction matrix, and the highlighted column. Each pairwise factor combines a constant channel (blue) with 16 learned directional ReLU features built from the backbone's frozen output embeddings (orange), scaled by a single contextual gate predicted from the backbone hidden state. This avoids materializing a vocabulary-by-vocabulary transition table, so exact sum–product normalization, marginalization, and joint sampling stay linear in sequence length and vocabulary size ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), with a fused [Triton sampler](src/joint_diffusion/_triton.py) on GPU).
+JoDD keeps the backbone's per-token probabilities $u_i$ and adds low-rank pairwise factors between adjacent positions:
+
+$$p_\theta(x \mid z) \propto \prod_{i=1}^{L} u_i(x_i; z) \prod_{i=1}^{L-1} K_i(x_i, x_{i+1}; z), \qquad K_i(c, d; z) = 1 + \rho\,\eta_i(z) \sum_{a=1}^{\rho} A_a(c) B_a(d)$$
+
+Here $A(c), B(d) \in \mathbb{R}_{\ge 0}^{\rho}$ are ReLU features of the frozen output embeddings (orange) and $\eta_i(z) > 0$ is a scalar contextual gate. Factoring $K_i$ into $V \times (\rho+1)$ matrices keeps exact normalization, marginalization, and sampling $O(LV)$ ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), [`_triton.py`](src/joint_diffusion/_triton.py)).
 
 ## Human preference
 
-In a blind text-arena study on iLLaDA 8B, 16 reviewers compared 320 pairs of continuations. Counting ties as half a win, reviewers preferred frozen-backbone JoDD over every baseline at matched runtime (79% against Finetuned Native, 88% against CoDD, and 86% against Tensor train), and still preferred JoDD 69% of the time against Finetuned Native running 1.7× slower.
+In a blind text-arena study on iLLaDA 8B (16 reviewers, 320 pairs), reviewers strongly prefer frozen-backbone JoDD over both a 1.7× slower finetuned iLLaDA (69% preference) and competing joint baselines (86–88% at matched runtime).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="paper/human_preference-dark.png">
