@@ -22,11 +22,11 @@ A single ~100k-parameter head outperforms native decoding in half the steps ([1.
   <img src="paper/pair_factor.png" alt="The cat row and meow column interact through a diagonal matrix with one constant and 16 learned features.">
 </picture>
 
-JoDD keeps the backbone's per-token probabilities $u_i$ and adds low-rank pairwise factors between adjacent positions:
+JoDD multiplies the backbone's factorized per-token probabilities $u_i$ by low-rank pairwise compatibility factors $K_i$ between adjacent positions:
 
-$$p_\theta(x \mid z) \propto \prod_{i=1}^{L} u_i(x_i; z) \prod_{i=1}^{L-1} K_i(x_i, x_{i+1}; z), \qquad K_i(c, d; z) = 1 + \rho\,\eta_i(z) \sum_{a=1}^{\rho} A_a(c) B_a(d)$$
+$$p_\theta(x \mid z) \propto \underbrace{\prod_{i=1}^{L} u_i(x_i; z)}_{\text{backbone marginals}} \underbrace{\prod_{i=1}^{L-1} K_i(x_i, x_{i+1}; z)}_{\text{pairwise factors}}, \qquad K_i(c, d; z) = 1 + \rho\,\eta_i(z) \sum_{a=1}^{\rho} A_a(c) B_a(d)$$
 
-Here $A(c), B(d) \in \mathbb{R}_{\ge 0}^{\rho}$ are ReLU features of the frozen output embeddings (orange) and $\eta_i(z) > 0$ is a scalar contextual gate. Factoring $K_i$ into $V \times (\rho+1)$ matrices keeps exact normalization, marginalization, and sampling $O(LV)$ ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), [`_triton.py`](src/joint_diffusion/_triton.py)).
+Here $A(c), B(d) \in \mathbb{R}_{\ge 0}^{\rho}$ are ReLU features of the frozen output embeddings (orange) and $\eta_i(z) > 0$ is a scalar contextual gate. Factoring $K_i$ into $V \times (\rho+1)$ matrices keeps exact normalization, marginalization, and sampling $O(LV)$ instead of $O(LV^2)$ ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), [`_triton.py`](src/joint_diffusion/_triton.py)).
 
 ## Human preference
 
@@ -86,7 +86,5 @@ Preprint link coming soon. If you use this code or paper, please cite:
   year    = {2026}
 }
 ```
-
-Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
 
 [Examples](examples/) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) · [Figures & data](paper/) · [Lean 4 proofs](lean/) · [Citation](CITATION.cff) · [MIT license](LICENSE.md)
