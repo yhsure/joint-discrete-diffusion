@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "joint-discrete-diffusion"
+version = "1.0.0"
+description = "Exact joint sampling and likelihoods for discrete diffusion language models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "safetensors>=0.5", "numpy>=1.24"]
+
+[project.optional-dependencies]
+examples = ["transformers==4.57.1", "sentencepiece", "protobuf"]
+test = ["pytest>=8"]
+
+[project.urls]
+Source = "https://github.com/yhsure/joint-discrete-diffusion"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/joint_diffusion"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE*"]
