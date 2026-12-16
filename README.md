@@ -13,7 +13,7 @@ Standard discrete diffusion decoders sample each token independently within a st
   <img src="paper/frontiers.png" alt="Generation time and Qwen negative log-likelihood on iLLaDA, Dream, MDLM and Duo">
 </picture>
 
-A single ~100k-parameter head outperforms native decoding in half the steps ([1.9× throughput](paper/data/throughput.csv)) across all four frozen backbones, and a shared head extends these gains to math and code (~1.2× faster at matched accuracy). See the [paper (arXiv, coming soon)](#citation) for full details.
+**Text generation.** A single ~100k-parameter head outperforms native decoding in half the steps ([1.9× throughput](paper/data/throughput.csv)) across all four frozen backbones, and a shared head extends these gains to math and code (~1.2× faster at matched accuracy). See the [paper (arXiv, coming soon)](#citation) for full details.
 
 ## How it works
 
