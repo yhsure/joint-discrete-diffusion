@@ -24,7 +24,12 @@ A single ~100k-parameter head outperforms native decoding in half the steps ([1.
 
 JoDD multiplies the backbone's factorized per-token probabilities $u_i$ by low-rank pairwise compatibility factors $K_i$ between adjacent positions:
 
-$$p_\theta(x \mid z) \propto \underbrace{\prod_{i=1}^{L} u_i(x_i; z)}_{\text{backbone marginals}} \underbrace{\prod_{i=1}^{L-1} K_i(x_i, x_{i+1}; z)}_{\text{pairwise factors}}, \qquad K_i(c, d; z) = 1 + \rho\,\eta_i(z) \sum_{a=1}^{\rho} A_a(c) B_a(d)$$
+$$
+\begin{aligned}
+p_\theta(x \mid z) &\propto \underbrace{\prod_{i=1}^{L} u_i(x_i; z)}_{\text{backbone marginals}} \underbrace{\prod_{i=1}^{L-1} K_i(x_i, x_{i+1}; z)}_{\text{pairwise factors}}, \\
+K_i(c, d; z) &= 1 + \rho\,\eta_i(z) \sum_{a=1}^{\rho} A_a(c) B_a(d)
+\end{aligned}
+$$
 
 Here $A(c), B(d) \in \mathbb{R}_{\ge 0}^{\rho}$ are ReLU features of the frozen output embeddings (orange) and $\eta_i(z) > 0$ is a scalar contextual gate. Factoring $K_i$ into $V \times (\rho+1)$ matrices keeps exact normalization, marginalization, and sampling $O(LV)$ instead of $O(LV^2)$ ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), [`_triton.py`](src/joint_diffusion/_triton.py)).
 
@@ -64,11 +69,11 @@ print(joint.log_prob(tokens))
 print(joint.marginals().shape)
 ```
 
-To generate with [iLLaDA 8B](examples/illada.py) on a BF16 GPU using the [GitHub CLI](https://cli.github.com/):
+From a clone of this repository, generate with [iLLaDA 8B](examples/illada.py) on a BF16 GPU:
 
 ```bash
 python -m pip install '.[examples]'
-gh release download v1.0.1 -p illada.safetensors
+curl -LO https://github.com/yhsure/joint-discrete-diffusion/releases/download/v1.0.1/illada.safetensors
 python examples/illada.py "The largest planet in our solar system is"
 ```
 

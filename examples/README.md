@@ -13,14 +13,13 @@ corresponding joint distribution.
 
 ## Generate with iLLaDA
 
-Use a BF16 GPU and the [GitHub CLI](https://cli.github.com/). The script
-downloads [iLLaDA-8B-Base](https://huggingface.co/GSAI-ML/iLLaDA-8B-Base)
+Use a BF16 GPU. The script downloads [iLLaDA-8B-Base](https://huggingface.co/GSAI-ML/iLLaDA-8B-Base)
 unless you pass `--model /path/to/snapshot`. Use a trusted snapshot since
 the model runs its own Python code.
 
 ```bash
 python -m pip install '.[examples]'
-gh release download v1.0.1 -p illada.safetensors
+curl -LO https://github.com/yhsure/joint-discrete-diffusion/releases/download/v1.0.1/illada.safetensors
 python examples/illada.py "It was a bright cold day in April," --length 128 --steps 16
 ```
 
@@ -35,7 +34,9 @@ all three files from the same run (1, 2 or 3). The script merges the adapters
 in order and uses the text sampler above. The paper averages scores across runs.
 
 ```bash
-gh release download v1.0.1 -p 'shared-2*.safetensors'
+curl -LO https://github.com/yhsure/joint-discrete-diffusion/releases/download/v1.0.1/shared-2.safetensors
+curl -LO https://github.com/yhsure/joint-discrete-diffusion/releases/download/v1.0.1/shared-2-stage1.safetensors
+curl -LO https://github.com/yhsure/joint-discrete-diffusion/releases/download/v1.0.1/shared-2-stage2.safetensors
 python examples/illada.py "The first step is" --head shared-2.safetensors
 ```
 
