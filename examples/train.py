@@ -9,7 +9,7 @@ from illada import MASK, MODEL, load_backbone, predict
 from joint_diffusion import JointHead
 
 
-def reconstruction_loss(model, head, tokens):
+def reveal_all_loss(model, head, tokens):
     prefix, clean = tokens[:, :32], tokens[:, 32:]
     # Sample a positive mask count uniformly, then a subset of that size.
     batch, length = clean.shape
@@ -43,7 +43,7 @@ def main():
     for step in range(args.steps):
         batch = data[torch.randint(len(data), (4,))].cuda()
         optimizer.zero_grad(set_to_none=True)
-        loss = reconstruction_loss(model, head, batch)
+        loss = reveal_all_loss(model, head, batch)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(head.parameters(), 1.0)
         optimizer.step()

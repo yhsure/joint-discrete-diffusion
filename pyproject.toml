@@ -17,10 +17,12 @@ examples = ["transformers==4.57.1", "sentencepiece", "protobuf"]
 test = ["pytest>=8"]
 
 [project.urls]
-Source = "https://github.com/yhsure/joint-discrete-diffusion"
+Repository = "https://github.com/yhsure/joint-discrete-diffusion"
+Releases = "https://github.com/yhsure/joint-discrete-diffusion/releases"
+Issues = "https://github.com/yhsure/joint-discrete-diffusion/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/joint_diffusion"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "examples", "README.md", "LICENSE*"]
+include = ["src", "tests", "examples", "README.md", "CITATION.cff", "LICENSE*"]

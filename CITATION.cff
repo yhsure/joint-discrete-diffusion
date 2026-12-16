@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use Joint Discrete Diffusion in your research, please cite the paper below."
+type: software
+title: "Joint Discrete Diffusion"
+version: "1.0.1"
+date-released: 2026-12-16
+abstract: "Exact full-vocabulary joint sampling, marginalization, and likelihoods for discrete diffusion language models via a lightweight low-rank contextual linear-chain CRF head, with PyTorch code, pretrained heads, and Lean 4 proofs."
+repository-code: "https://github.com/yhsure/joint-discrete-diffusion"
+license: MIT
+authors:
+  - family-names: "Bjerregaard"
+    given-names: "Andreas"
+    affiliation: "University of Copenhagen"
+    email: "anje@di.ku.dk"
+  - family-names: "Winther"
+    given-names: "Ole"
+    affiliation: "University of Copenhagen; Technical University of Denmark"
+    email: "ole.winther@bio.ku.dk"
+keywords:
+  - discrete diffusion
+  - diffusion language models
+  - conditional random fields
+  - joint sampling
+  - pytorch
+  - lean4
+preferred-citation:
+  type: article
+  title: "Joint Discrete Diffusion"
+  authors:
+    - family-names: "Bjerregaard"
+      given-names: "Andreas"
+    - family-names: "Winther"
+      given-names: "Ole"
+  year: 2026
+  journal: "arXiv preprint"
+  notes: "arXiv link coming soon"

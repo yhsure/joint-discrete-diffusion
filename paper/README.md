@@ -39,9 +39,6 @@ No model weights or GPU are needed.
 | 13 | [Temperature control](data/temperature_control.csv) |
 | 14 | [Generation time and GPT-2 NLL](data/frontiers.csv) |
 
-The appendix also reports the effect of chain width on generation.
-See the [additional plot](width_generation.pdf) and [measurements](data/width_generation.csv).
-
 - `qwen` measures NLL in nats per byte and `gpt2` in nats per token. Lower is better.
   `product` samples the fitted CRF’s token marginals independently.
 - `low` and `high` mark the reported 95% interval bounds. The NELBO contrasts
