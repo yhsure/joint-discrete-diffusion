@@ -14,14 +14,13 @@ corresponding joint distribution.
 ## Generate with iLLaDA
 
 Use a BF16 GPU and the [GitHub CLI](https://cli.github.com/). The script
-downloads [iLLaDA-8B-Base](https://huggingface.co/GSAI-ML/iLLaDA-8B-Base/tree/a1b5b5f8a31a3854a46205ee584178c04b45ec9a)
+downloads [iLLaDA-8B-Base](https://huggingface.co/GSAI-ML/iLLaDA-8B-Base)
 unless you pass `--model /path/to/snapshot`. Use a trusted snapshot since
 the model runs its own Python code.
 
 ```bash
 python -m pip install '.[examples]'
-gh release download v1.0.0 -p illada.safetensors -p SHA256SUMS
-sha256sum --check --ignore-missing SHA256SUMS
+gh release download v1.0.1 -p illada.safetensors
 python examples/illada.py "It was a bright cold day in April," --length 128 --steps 16
 ```
 
@@ -36,7 +35,7 @@ all three files from the same run (1, 2 or 3). The script merges the adapters
 in order and uses the text sampler above. The paper averages scores across runs.
 
 ```bash
-gh release download v1.0.0 -p 'shared-2*.safetensors'
+gh release download v1.0.1 -p 'shared-2*.safetensors'
 python examples/illada.py "The first step is" --head shared-2.safetensors
 ```
 
@@ -55,17 +54,17 @@ python examples/illada.py "The first step is" --head trained.safetensors
 
 ## Load a trained head
 
-Download the matching file from [the release](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.0).
-The links below point to the revisions we used. Pass the full output projection
-weight matrix, including any extra vocabulary rows, and use the input to that
-projection as the hidden state.
+Download the matching file from [the release](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1).
+Use the full output projection matrix, including any extra vocabulary rows.
+The hidden state is the input to that projection. The backbones and tokenizers
+have their own licenses, linked on the model pages below.
 
 | Backbone | File | Projection | Mask ID | Chain length |
 | --- | --- | --- | ---: | ---: |
-| [iLLaDA](https://huggingface.co/GSAI-ML/iLLaDA-8B-Base/tree/a1b5b5f8a31a3854a46205ee584178c04b45ec9a) | `illada.safetensors` | `lm_head` | 5 | 32 |
-| [Dream](https://huggingface.co/Dream-org/Dream-v0-Base-7B/tree/6572adb5535263e4d1a337b56942ba48b6dee2a9) | `dream.safetensors` | `lm_head` | 151666 | 32 |
-| [SDLLM-MDLM](https://huggingface.co/nvidia/SDLLM-MDLM-1.7B-Base/tree/4007e0b2a23465a31adf282d843a61172932af2a) | `mdlm.safetensors` | `output_layer.linear` | 3 | 16 |
-| [SDLLM-Duo](https://huggingface.co/nvidia/SDLLM-Duo-1.7B-Base/tree/a5d1368dd6129f050f8819541822260681bb494b) | `duo.safetensors` | `output_layer.linear` | 3 | 16 |
+| [iLLaDA](https://huggingface.co/GSAI-ML/iLLaDA-8B-Base) | `illada.safetensors` | `lm_head` | 5 | 32 |
+| [Dream](https://huggingface.co/Dream-org/Dream-v0-Base-7B) | `dream.safetensors` | `lm_head` | 151666 | 32 |
+| [SDLLM-MDLM](https://huggingface.co/nvidia/SDLLM-MDLM-1.7B-Base) | `mdlm.safetensors` | `output_layer.linear` | 3 | 16 |
+| [SDLLM-Duo](https://huggingface.co/nvidia/SDLLM-Duo-1.7B-Base) | `duo.safetensors` | `output_layer.linear` | 3 | 16 |
 
 For absorbing-mask models, slice off the prefix after the backbone pass.
 For Dream first align the full hidden sequence using

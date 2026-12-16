@@ -33,7 +33,7 @@ a win. Reviewers preferred Native when it took 3.2× as long.
 Requires Python 3.10+ and PyTorch.
 
 ```bash
-python -m pip install git+https://github.com/yhsure/joint-discrete-diffusion.git@v1.0.0
+python -m pip install git+https://github.com/yhsure/joint-discrete-diffusion.git@v1.0.1
 ```
 
 <details>
@@ -66,8 +66,8 @@ It downloads the backbone from Hugging Face and runs its custom code.
 
 ```bash
 python -m pip install '.[examples]'
-gh release download v1.0.0 -p illada.safetensors
+gh release download v1.0.1 -p illada.safetensors
 python examples/illada.py "The largest planet in our solar system is"
 ```
 
-[Training and examples](examples/) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.0) · [Figures and data](paper/) · [Lean proofs](lean/) · [Usage terms](LICENSE.md)
+[Training and examples](examples/) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) · [Figures and data](paper/) · [Lean proofs](lean/) · [MIT license](LICENSE.md)
