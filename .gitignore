@@ -9,4 +9,5 @@ build/
 *.safetensors
 checkpoints/
 .lake/
-frontiers-*.png
+frontiers-qwen.png
+frontiers-gpt2.png
