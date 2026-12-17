@@ -13,7 +13,7 @@ Standard discrete diffusion decoders sample each token independently within a st
   <img src="paper/frontiers.png" alt="Generation time and Qwen negative log-likelihood on iLLaDA, Dream, MDLM and Duo">
 </picture>
 
-**Text generation.** A single ~100k-parameter head outperforms native decoding in half the steps ([1.9× throughput](paper/data/throughput.csv)) across all four frozen backbones, and a shared head extends these gains to math and code (~1.2× faster at matched accuracy). See [our paper (arXiv, coming soon)](#citation).
+**Text generation.** A single ~100k-parameter head outperforms native decoding in half the steps ([1.9× throughput](paper/data/throughput.csv)) across all four frozen backbones, and a shared head extends these gains to math and code (~1.2× faster at matched accuracy). See [our ICLR 2027 paper](#citation) (arXiv link coming soon).
 
 ## How it works
 
@@ -31,11 +31,11 @@ K_i(c, d; z) &= 1 + \rho\,\eta_i(z) \sum_{a=1}^{\rho} A_a(c) B_a(d)
 \end{aligned}
 $$
 
-Here $A(c), B(d) \in \mathbb{R}_{\ge 0}^{\rho}$ are ReLU features of the frozen output embeddings (orange) and $\eta_i(z) > 0$ is a scalar contextual gate. Factoring $K_i$ into $V \times (\rho+1)$ matrices allows exact dynamic programming for normalization, marginalization, and sampling $O(LV)$ instead of $O(LV^2)$ ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), [`_triton.py`](src/joint_diffusion/_triton.py)).
+Here $A(c), B(d) \in \mathbb{R}_{\ge 0}^{\rho}$ are ReLU features of the frozen output embeddings (orange) and $\eta_i(z) > 0$ is a scalar contextual gate. Factoring $K_i$ into $V \times (\rho+1)$ matrices allows exact dynamic programming for normalization, marginalization, and sampling in $O(LV)$ instead of $O(LV^2)$ ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), [`_triton.py`](src/joint_diffusion/_triton.py)).
 
 ## Human preference
 
-In a blind text-arena study on iLLaDA 8B (16 reviewers, 320 pairs), reviewers strongly prefer frozen-backbone JoDD over both a 1.7× slower finetuned iLLaDA (69% preference) and competing joint baselines (86–88% at matched runtime).
+In a blinded text-arena study on iLLaDA 8B (16 reviewers, 320 pairs), reviewers strongly prefer frozen-backbone JoDD over both a 1.7× slower finetuned iLLaDA (69% preference) and competing joint baselines (86–88% at matched runtime).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="paper/human_preference-dark.png">
@@ -81,14 +81,14 @@ See [examples/](examples/) for Dream, SDLLM-MDLM, SDLLM-Duo, shared math/code/te
 
 ## Citation
 
-Preprint link coming soon. If you use this code or paper, please cite:
+Accepted at **ICLR 2027** (arXiv link coming soon). If you use this code or paper, please cite:
 
 ```bibtex
-@article{bjerregaard2026jodd,
-  title   = {Joint Discrete Diffusion},
-  author  = {Bjerregaard, Andreas and Winther, Ole},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+@inproceedings{bjerregaard2027jodd,
+  title     = {Joint Discrete Diffusion},
+  author    = {Bjerregaard, Andreas and Winther, Ole},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
 ```
 

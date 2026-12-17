@@ -24,13 +24,13 @@ keywords:
   - pytorch
   - lean4
 preferred-citation:
-  type: article
+  type: conference-paper
   title: "Joint Discrete Diffusion"
   authors:
     - family-names: "Bjerregaard"
       given-names: "Andreas"
     - family-names: "Winther"
       given-names: "Ole"
-  year: 2026
-  journal: "arXiv preprint"
-  notes: "arXiv link coming soon"
+  year: 2027
+  collection-title: "International Conference on Learning Representations (ICLR)"
+  notes: "Accepted at ICLR 2027; arXiv link coming soon"

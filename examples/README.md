@@ -27,10 +27,10 @@ python examples/illada.py "It was a bright cold day in April," --length 128 --st
 left, we draw the missing tokens jointly and reveal each with probability
 1/*k*. Revealed tokens stay fixed.
 
-### Shared model for text, math and code
+### Shared model for text, math, and code
 
 We trained a single head and two stages of LoRA adapters per run. Download
-all three files from the same run (1, 2 or 3). The script merges the adapters
+all three files from the same run (1, 2, or 3). The script merges the adapters
 in order and uses the text sampler above. The paper averages scores across runs.
 
 ```bash
@@ -87,5 +87,5 @@ summing over the rest. Use a boolean mask shaped like `current`.
 
 Duo uses uniform noise. Condition the backbone on `sigma = -log(alpha_t)`
 and use [duo_step](duo.py) on the suffix. This function applies the corruption
-likelihood once, draws a clean sequence and samples the reverse channel.
+likelihood once, draws a clean sequence, and samples the reverse transition.
 The paper uses `alpha_i = 1 - 0.999 * (1 - i / steps)` for `i = 0, …, steps`.
