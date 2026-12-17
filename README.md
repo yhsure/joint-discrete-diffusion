@@ -47,7 +47,7 @@ In a blinded text-arena study on iLLaDA 8B (16 reviewers, 320 pairs), reviewers 
 Requires Python 3.10+ and PyTorch 2.4+.
 
 ```bash
-python -m pip install git+https://github.com/yhsure/joint-discrete-diffusion.git@v1.0.1
+pip install joint-diffusion
 ```
 
 Quick CPU example with random weights (`-1` marks a missing token):
@@ -92,4 +92,4 @@ Accepted at **ICLR 2027** (arXiv link coming soon). If you use this code or pape
 }
 ```
 
-[Examples](examples/) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) · [Figures & data](paper/) · [Lean 4 proofs](lean/) · [Citation](CITATION.cff) · [MIT license](LICENSE.md)
+[Examples](examples/) · [PyPI](https://pypi.org/project/joint-diffusion/) · [Hugging Face](https://huggingface.co/yhsure/joint-discrete-diffusion) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) · [Figures & data](paper/) · [Lean 4 proofs](lean/) · [Citation](CITATION.cff) · [MIT license](LICENSE.md)
