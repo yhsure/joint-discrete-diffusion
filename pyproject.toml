@@ -3,12 +3,27 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "joint-discrete-diffusion"
+name = "joint-diffusion"
 version = "1.0.1"
 description = "Exact joint sampling and likelihoods for discrete diffusion language models"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
+authors = [
+  { name = "Andreas Bjerregaard", email = "anje@di.ku.dk" },
+  { name = "Ole Winther", email = "ole.winther@bio.ku.dk" },
+]
+keywords = ["discrete-diffusion", "diffusion-language-models", "crf", "pytorch", "joint-sampling"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 requires-python = ">=3.10"
 dependencies = ["torch>=2.4", "safetensors>=0.5", "numpy>=1.24"]
 
@@ -18,6 +33,7 @@ test = ["pytest>=8"]
 
 [project.urls]
 Repository = "https://github.com/yhsure/joint-discrete-diffusion"
+Models = "https://huggingface.co/yhsure/joint-discrete-diffusion"
 Releases = "https://github.com/yhsure/joint-discrete-diffusion/releases"
 Issues = "https://github.com/yhsure/joint-discrete-diffusion/issues"
 
