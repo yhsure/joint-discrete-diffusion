@@ -31,7 +31,7 @@ K_i(c, d; z) &= 1 + \rho\,\eta_i(z) \sum_{a=1}^{\rho} A_a(c) B_a(d)
 \end{aligned}
 $$
 
-Here $A(c), B(d) \in \mathbb{R}_{\ge 0}^{\rho}$ are ReLU features of the frozen output embeddings (orange) and $\eta_i(z) > 0$ is a scalar contextual gate. Factoring $K_i$ into $V \times (\rho+1)$ matrices keeps exact normalization, marginalization, and sampling $O(LV)$ instead of $O(LV^2)$ ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), [`_triton.py`](src/joint_diffusion/_triton.py)).
+Here $A(c), B(d) \in \mathbb{R}_{\ge 0}^{\rho}$ are ReLU features of the frozen output embeddings (orange) and $\eta_i(z) > 0$ is a scalar contextual gate. Factoring $K_i$ into $V \times (\rho+1)$ matrices keeps exact dynamic programming for normalization, marginalization, and sampling $O(LV)$ instead of $O(LV^2)$ ([`head.py`](src/joint_diffusion/head.py), [`chain.py`](src/joint_diffusion/chain.py), [`_triton.py`](src/joint_diffusion/_triton.py)).
 
 ## Human preference
 
