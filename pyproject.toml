@@ -4,9 +4,9 @@ build-backend = "hatchling.build"
 
 [project]
 name = "joint-diffusion"
-version = "1.0.1"
+version = "1.0.2"
 description = "Exact joint sampling and likelihoods for discrete diffusion language models"
-readme = "README.md"
+readme = ".github/pypi.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
 authors = [
@@ -32,6 +32,7 @@ examples = ["transformers==4.57.1", "sentencepiece", "protobuf"]
 test = ["pytest>=8"]
 
 [project.urls]
+Paper = "https://arxiv.org/abs/2612.29437"
 Repository = "https://github.com/yhsure/joint-discrete-diffusion"
 Models = "https://huggingface.co/yhsure/joint-discrete-diffusion"
 Releases = "https://github.com/yhsure/joint-discrete-diffusion/releases"
@@ -41,4 +42,4 @@ Issues = "https://github.com/yhsure/joint-discrete-diffusion/issues"
 packages = ["src/joint_diffusion"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "examples", "README.md", "CITATION.cff", "LICENSE*"]
+include = ["src", "tests", "examples", "README.md", ".github/pypi.md", "CITATION.cff", "LICENSE*"]
