@@ -33,4 +33,8 @@ preferred-citation:
       given-names: "Ole"
   year: 2027
   collection-title: "International Conference on Learning Representations (ICLR)"
-  notes: "Accepted at ICLR 2027; arXiv link coming soon"
+  url: "https://arxiv.org/abs/2612.29437"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.29437"
+      description: "arXiv preprint"

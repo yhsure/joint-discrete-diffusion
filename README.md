@@ -13,7 +13,7 @@ Standard discrete diffusion decoders sample each token independently within a st
   <img src="paper/frontiers.png" alt="Generation time and Qwen negative log-likelihood on iLLaDA, Dream, MDLM and Duo">
 </picture>
 
-**Text generation.** A single ~100k-parameter head outperforms native decoding in half the steps ([1.9× throughput](paper/data/throughput.csv)) across all four frozen backbones, and a shared head extends these gains to math and code (~1.2× faster at matched accuracy). See [our ICLR 2027 paper](#citation) (arXiv link coming soon).
+**Text generation.** A single ~100k-parameter head outperforms native decoding in half the steps ([1.9× throughput](paper/data/throughput.csv)) across all four frozen backbones, and a shared head extends these gains to math and code (~1.2× faster at matched accuracy). See [our ICLR 2027 paper](https://arxiv.org/abs/2612.29437).
 
 ## How it works
 
@@ -81,15 +81,18 @@ See [examples/](examples/) for Dream, SDLLM-MDLM, SDLLM-Duo, shared math/code/te
 
 ## Citation
 
-Accepted at **ICLR 2027** (arXiv link coming soon). If you use this code or paper, please cite:
+Accepted at **ICLR 2027** ([arXiv:2612.29437](https://arxiv.org/abs/2612.29437)). If you use this code or paper, please cite:
 
 ```bibtex
 @inproceedings{bjerregaard2027jodd,
   title     = {Joint Discrete Diffusion},
   author    = {Bjerregaard, Andreas and Winther, Ole},
   booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
+  year      = {2027},
+  eprint    = {2612.29437},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2612.29437}
 }
 ```
 
-[Examples](examples/) · [PyPI](https://pypi.org/project/joint-diffusion/) · [Hugging Face](https://huggingface.co/yhsure/joint-discrete-diffusion) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) · [Figures & data](paper/) · [Lean 4 proofs](lean/) · [Citation](CITATION.cff) · [MIT license](LICENSE.md)
+[Paper](https://arxiv.org/abs/2612.29437) · [Examples](examples/) · [PyPI](https://pypi.org/project/joint-diffusion/) · [Hugging Face](https://huggingface.co/yhsure/joint-discrete-diffusion) · [Checkpoints](https://github.com/yhsure/joint-discrete-diffusion/releases/tag/v1.0.1) · [Figures & data](paper/) · [Lean 4 proofs](lean/) · [Citation](CITATION.cff) · [MIT license](LICENSE.md)
